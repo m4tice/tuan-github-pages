@@ -15,9 +15,10 @@ Quick start (preview locally)
 3. In the Explorer, open `examples/home.html`, then right-click and choose "Open with Live Server".
 4. Live Server will open a local preview (commonly at http://127.0.0.1:5500/examples/home.html).
 
-Quick access (preview locally)
+Quick access
 ----------------------------
 1. [iPhone GUI](https://m4tice.github.io/python-github-pages/ui/base/base.html)
+2. [Digital clock](https://m4tice.github.io/python-github-pages/examples/digital.html)
 
 Deploying with GitHub Pages
 --------------------------
