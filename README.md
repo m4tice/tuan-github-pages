@@ -1,35 +1,23 @@
 # python-github-pages
 Minimal demonstration for hosting static web pages using GitHub Pages.
 
-Live demo: https://m4tice.github.io/python-github-pages/
+Root URL: https://m4tice.github.io/python-github-pages/
 
 Overview
 --------
 This repository contains a small set of example static pages and a lightweight base template to demonstrate previewing and publishing sites with GitHub Pages.
 
-Repository structure
---------------------
-- examples/
-	- about.html
-	- home.html
-	- clock.html
-	- digital.html
-	- clock.css
-- ui/
-	- base/
-		- base.html
-		- base.css
-
 Quick start (preview locally)
 ----------------------------
-1. Open a terminal in the project root.
-2. Run a simple static server:
+1. Open this project in Visual Studio Code.
+2. Install the Live Server extension (by Ritwick Dey) if you don't already have it.
+![Open with Live Server](assets/vscode-extension-live-server.png)
+3. In the Explorer, open `examples/home.html`, then right-click and choose "Open with Live Server".
+4. Live Server will open a local preview (commonly at http://127.0.0.1:5500/examples/home.html).
 
-```bash
-python -m http.server 8000
-```
-
-3. Open http://localhost:8000/examples/home.html in your browser.
+Quick access (preview locally)
+----------------------------
+1. [iPhone GUI](https://m4tice.github.io/python-github-pages/ui/base/base.html)
 
 Deploying with GitHub Pages
 --------------------------
