@@ -74,3 +74,12 @@ Edit `content/projects.yml` and add an entry:
 
 For proprietary/company work you cannot open-source, omit `repo` and set `local_doc: case-studies/my-case-study.md` with a Markdown file under `content/case-studies/`.
 
+## AI Assistant — Portfolio Manager
+
+This repository includes a dedicated **Portfolio Manager** custom agent (`.github/agents/portfolio-manager.agent.md`), shared repository instructions (`.github/copilot-instructions.md`), and modular skills (`.github/skills/`) usable in VS Code Copilot Chat and GitHub Copilot CLI:
+
+- **`register-project`** — Inspects a `m4tice` GitHub repo, audits static `demo_dir` subpath compatibility, updates `content/projects.yml` and `content/skills.yml`, and verifies the build.
+- **`portfolio-audit`** — Compares `content/*.yml` against live `m4tice` GitHub repositories and provides prioritized consulting feedback to improve recruiter and founder conversion.
+- **`career-narrative`** — Turns new achievements, roles, milestones, or private case studies into outcome-focused portfolio copy.
+
+
