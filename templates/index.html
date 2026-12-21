@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      {% if profile.availability %}
+      <div class="availability-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{{ profile.availability }}</span>
+      </div>
+      {% endif %}
+      <h1>{{ profile.headline }}</h1>
+      <p class="hero-tagline">{{ profile.tagline }}</p>
+      {% if profile.bio %}
+      <p class="hero-bio">{{ profile.bio }}</p>
+      {% endif %}
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#featured">Explore Featured Work</a>
+        {% if profile.resume_url %}
+        <a class="btn btn-secondary" href="{{ profile.resume_url }}" target="_blank" rel="noopener">Resume / CV ↗</a>
+        {% endif %}
+        {% for link in profile.links %}
+          {% if link.kind == "github" %}
+          <a class="btn btn-secondary" href="{{ link.url }}" target="_blank" rel="noopener">GitHub (@{{ profile.github_username }}) ↗</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% if profile.location %}
+      <p class="hero-location">Based in {{ profile.location }}</p>
+      {% endif %}
+    </div>
+
+    {% if profile.stats %}
+    <div class="stats-grid" aria-label="Highlights">
+      {% for stat in profile.stats %}
+      <div class="stat-card">
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if featured_projects %}
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Selected Highlights</p>
+      <h2>Featured Engineering Work</h2>
+      <p class="section-sub">Deep-dive projects synced directly from GitHub with architecture context and full documentation.</p>
+    </div>
+
+    <div class="card-grid featured-grid">
+      {% for project in featured_projects %}
+      <article class="project-card featured-card">
+        <div class="card-top">
+          <span class="badge badge-accent">{{ project.spec.category }}</span>
+          {% if project.language %}
+          <span class="badge badge-subtle">{{ project.language }}</span>
+          {% endif %}
+        </div>
+        <h3>
+          <a href="{{ project.page_url }}">{{ project.spec.title }}</a>
+        </h3>
+        <p class="card-summary">{{ project.spec.tagline or project.summary }}</p>
+        {% if project.spec.highlights %}
+        <ul class="card-highlights">
+          {% for item in project.spec.highlights[:2] %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if project.spec.skills %}
+        <div class="chip-row">
+          {% for skill in project.spec.skills[:5] %}
+          <span class="chip">{{ skill }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <div class="card-actions">
+          <a class="link-primary" href="{{ project.page_url }}">Read Project Page &rarr;</a>
+          <div class="card-actions-right">
+            {% if project.demo_url %}
+            <a class="link-subtle" href="{{ project.demo_url }}" target="_blank" rel="noopener">Live Demo ↗</a>
+            {% endif %}
+            {% if project.github_url %}
+            <a class="link-subtle" href="{{ project.github_url }}" target="_blank" rel="noopener">Source ↗</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if skills %}
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Capabilities</p>
+      <h2>Skills &amp; Engineering Matrix</h2>
+      <p class="section-sub">Every core capability is backed by concrete repositories you can inspect.</p>
+    </div>
+
+    <div class="skills-grid">
+      {% for group in skills %}
+      <article class="skill-card">
+        <h3>{{ group.domain }}</h3>
+        <p class="muted">{{ group.description }}</p>
+        <div class="chip-row">
+          {% for skill in group.skills %}
+          <span class="chip">{{ skill }}</span>
+          {% endfor %}
+        </div>
+        {% if group.proof_projects %}
+        <div class="proof-links">
+          <span class="proof-label">Proof:</span>
+          {% for slug in group.proof_projects %}
+            {% if slug in projects_by_slug %}
+            <a href="{{ projects_by_slug[slug].page_url }}">{{ projects_by_slug[slug].spec.title }}</a>{% if not loop.last %}<span class="sep">&middot;</span>{% endif %}
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if experience %}
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Career</p>
+      <h2>Experience &amp; Impact</h2>
+      <p class="section-sub">A summary of roles, engineering scope, and deliverables across public and proprietary work.</p>
+    </div>
+
+    <div class="timeline">
+      {% for item in experience %}
+      <article class="timeline-item">
+        <div class="timeline-marker" aria-hidden="true"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <div>
+              <h3>{{ item.role }}</h3>
+              <p class="timeline-company">{{ item.company }}{% if item.location %} &middot; {{ item.location }}{% endif %}</p>
+            </div>
+            <span class="badge badge-subtle">{{ item.period }}</span>
+          </div>
+          {% if item.summary %}
+          <p class="timeline-summary">{{ item.summary }}</p>
+          {% endif %}
+          {% if item.highlights %}
+          <ul class="timeline-highlights">
+            {% for hl in item.highlights %}
+            <li>{{ hl }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if item.technologies %}
+          <div class="chip-row">
+            {% for tech in item.technologies %}
+            <span class="chip">{{ tech }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section-alt" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Catalog</p>
+      <h2>All Projects ({{ projects|length }})</h2>
+      <p class="section-sub">Filter by domain or search by technology to explore all curated repositories.</p>
+    </div>
+
+    <div class="catalog-controls">
+      <div class="filter-pills" role="group" aria-label="Filter projects by category">
+        <button class="filter-pill active" type="button" data-category="all">All</button>
+        {% for cat in categories %}
+        <button class="filter-pill" type="button" data-category="{{ cat }}">{{ cat }}</button>
+        {% endfor %}
+      </div>
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="project-search"
+          class="search-input"
+          placeholder="Search projects, languages, skills..."
+          aria-label="Search projects"
+        />
+      </div>
+    </div>
+
+    <div class="card-grid catalog-grid" id="catalog-grid">
+      {% for project in projects %}
+      <article
+        class="project-card catalog-card"
+        data-category="{{ project.spec.category }}"
+        data-search="{{ (project.spec.title ~ ' ' ~ project.spec.tagline ~ ' ' ~ project.summary ~ ' ' ~ project.language ~ ' ' ~ (project.spec.skills | join(' ')) ~ ' ' ~ (project.topics | join(' '))) | lower }}"
+      >
+        <div class="card-top">
+          <span class="badge badge-subtle">{{ project.spec.category }}</span>
+          {% if project.language %}
+          <span class="lang-tag">{{ project.language }}</span>
+          {% endif %}
+        </div>
+        <h3>
+          <a href="{{ project.page_url }}">{{ project.spec.title }}</a>
+        </h3>
+        <p class="card-summary">{{ project.spec.tagline or project.summary }}</p>
+        {% if project.spec.skills %}
+        <div class="chip-row">
+          {% for skill in project.spec.skills[:4] %}
+          <span class="chip">{{ skill }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <div class="card-actions">
+          <a class="link-primary" href="{{ project.page_url }}">Details &rarr;</a>
+          <div class="card-actions-right">
+            {% if project.demo_url %}
+            <a class="link-subtle" href="{{ project.demo_url }}" target="_blank" rel="noopener">Demo ↗</a>
+            {% endif %}
+            {% if project.github_url %}
+            <a class="link-subtle" href="{{ project.github_url }}" target="_blank" rel="noopener">GitHub ↗</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="empty-state hidden" id="catalog-empty">No projects match your current filter.</p>
+  </div>
+</section>
+{% endblock %}

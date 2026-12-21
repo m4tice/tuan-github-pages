@@ -1,0 +1,62 @@
+# Skills & capabilities matrix. Each domain links directly to proof projects
+# (by slug from projects.yml) so recruiters can inspect real code.
+skills:
+  - domain: AI Agents & Model Context Protocol (MCP)
+    description: >-
+      Building production-ready MCP servers, agent skills/plugins, and domain-specific
+      AI assistants that connect LLMs to structured engineering data and operations.
+    skills:
+      - Model Context Protocol (MCP)
+      - FastMCP
+      - AI Agent Workflows & Skills
+      - Neural Networks & ML Research
+    proof_projects:
+      - service-ops-workspace
+      - mcp-ecuc
+      - paramdef-search
+      - the-archive
+      - m4tice-agent-plugins
+
+  - domain: Backend & Systems Engineering
+    description: >-
+      Designing maintainable APIs, domain queriers, service monitors, and
+      data-backed web applications in Python and Java.
+    skills:
+      - Python (Flask, Django, FastAPI/Async)
+      - Java (Spring Boot, Tooling)
+      - REST APIs & Auth Flows
+      - SQLite / SQL & Data Modeling
+      - Apache Kafka
+    proof_projects:
+      - service-ops-workspace
+      - mcp-ecuc
+      - marketplace
+      - effort-tracker
+
+  - domain: DevOps, CI/CD & Developer Tooling
+    description: >-
+      Automating testing, linting, containerization, and reusable project
+      scaffolding for fast, reliable engineering iteration.
+    skills:
+      - GitHub Actions CI/CD
+      - Docker & Containerization
+      - Pytest / Pylint & Automated QA
+      - CLI Design & Project Templates
+    proof_projects:
+      - calculator-1-0
+      - python-fastmcp-tpl
+      - m4tice-agent-plugins
+
+  - domain: Mobile, Desktop & Web Applications
+    description: >-
+      Shipping interactive user-facing tools across iOS, web frontends, and
+      lightweight desktop utilities.
+    skills:
+      - Swift / iOS Development
+      - JavaScript / HTML / CSS
+      - MVC Desktop Apps (Tkinter)
+      - Static Site & GitHub Pages Delivery
+    proof_projects:
+      - fast-vocab
+      - media-sorter
+      - effort-tracker

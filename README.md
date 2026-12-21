@@ -1,36 +1,76 @@
-# python-github-pages
-Minimal demonstration for hosting static web pages using GitHub Pages.
+# Tuan Nguyen — Central GitHub Pages Portfolio
 
-Root URL: https://m4tice.github.io/python-github-pages/
+Live URL: https://m4tice.github.io/tuan-github-pages/
 
-Overview
---------
-This repository contains a small set of example static pages and a lightweight base template to demonstrate previewing and publishing sites with GitHub Pages.
+This repository is the central portfolio and engineering showcase for **Tuan Nguyen (`m4tice`)**. At build time, a lightweight Python static site generator (`generator/`) shallow-clones curated public GitHub repositories via `git`, renders their Markdown documentation (rewriting relative images and source links automatically), optionally hosts static web demos verbatim, and combines everything with career highlights, skills, and experience into a responsive recruiter-facing site deployed to GitHub Pages.
 
-Quick start (preview locally)
-----------------------------
-1. Open this project in Visual Studio Code.
-2. Install the Live Server extension (by Ritwick Dey) if you don't already have it.
-![Open with Live Server](assets/vscode-extension-live-server.png)
-3. In the Explorer, open `examples/home.html`, then right-click and choose "Open with Live Server".
-4. Live Server will open a local preview (commonly at http://127.0.0.1:5500/examples/home.html).
+## How It Works
 
-Quick access
-----------------------------
-1. [iPhone GUI](https://m4tice.github.io/python-github-pages/ui/base/base.html)
-2. [Digital clock](https://m4tice.github.io/python-github-pages/examples/digital.html)
+- **Content & Curation (`content/`)**:
+  - `content/profile.yml` — Hero positioning, bio, location, links, stats, and configurable `base_url`.
+  - `content/projects.yml` — Curated manifest of public GitHub repos to pull (plus optional non-public case studies via `local_doc` and optional static web demos via `demo_dir`).
+  - `content/skills.yml` — Skills & capabilities matrix linked to proof projects by slug.
+  - `content/experience.yml` — Career timeline and impact highlights.
+- **Generator (`generator/`)**:
+  - Uses `git clone --depth 1` / `git fetch` into `.cache/repos/` (never committing third-party repo snapshots into this repo).
+  - Enriches cards with GitHub metadata (primary language, topics, stars, last updated) with graceful offline fallback.
+  - Copies relative images referenced by pulled READMEs into `_site/projects/<slug>/assets/` and rewrites relative file links to point to GitHub.
+  - Supports a **hybrid content model**: rendered Markdown project pages by default, plus verbatim static demo hosting under `/demos/<slug>/` when `demo_dir` is set.
+- **Automatic Sync & Deployment (`.github/workflows/deploy.yml`)**:
+  - Runs tests, pulls all curated repos, builds `_site/`, and deploys to GitHub Pages on every push to `main`, daily via cron (`06:00 UTC`), or on manual `workflow_dispatch`.
 
-Deploying with GitHub Pages
---------------------------
-- Option A — `docs/` folder: copy the contents of `examples/` into a `docs/` folder on `main`, then enable GitHub Pages in repository settings (Source: `main`/`docs`).
-- Option B — `gh-pages` branch: publish the `examples/` build to a `gh-pages` branch or use a CI workflow (GitHub Actions) to deploy automatically.
+## Quick Start (Local Development)
 
-Contributing
-------------
-- Add or update example pages under `examples/`.
-- Update shared layout and styles in `ui/base/`.
-- Open a pull request with your changes.
+```bash
+# 1. Create a virtual environment and install dependencies
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source .venv/bin/activate
 
-Notes
------
-- This project is intentionally minimal — feel free to adapt the examples as a starting point for your own static site.
+pip install -e ".[dev]"
+
+# 2. Run tests
+pytest
+
+# 3. Build and preview locally at http://127.0.0.1:8000/
+python -m generator.cli serve
+```
+
+### Useful CLI Options
+
+```bash
+# Build with default base_url from content/profile.yml (/tuan-github-pages)
+python -m generator.cli build
+
+# Build for root hosting (e.g. custom domain or m4tice.github.io)
+python -m generator.cli build --base-url ""
+
+# Rebuild quickly using already-cached clones without hitting the network
+python -m generator.cli build --no-fetch --no-metadata
+```
+
+## Adding or Updating Projects
+
+Edit `content/projects.yml` and add an entry:
+
+```yaml
+  - slug: my-project
+    title: My Project
+    category: Backend & Systems
+    featured: true
+    repo: m4tice/my-project
+    # Optional overrides:
+    # branch: main
+    # doc_path: docs/overview.md
+    # demo_dir: demo        # hosted verbatim at /demos/my-project/
+    # demo_entry: index.html
+    tagline: One-line recruiter-friendly summary.
+    highlights:
+      - Key architectural or impact takeaway.
+    skills: [Python, Docker]
+```
+
+For proprietary/company work you cannot open-source, omit `repo` and set `local_doc: case-studies/my-case-study.md` with a Markdown file under `content/case-studies/`.
+

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ profile.site_title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ profile.site_description }}{% endblock %}" />
+  <meta property="og:title" content="{% block og_title %}{{ profile.site_title }}{% endblock %}" />
+  <meta property="og:description" content="{% block og_description %}{{ profile.site_description }}{% endblock %}" />
+  <meta property="og:type" content="website" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("portfolio-theme");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('/assets/css/style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('/') }}">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>{{ profile.name }}</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="{{ url_for('/') }}#featured">Featured</a>
+        <a href="{{ url_for('/') }}#skills">Skills</a>
+        <a href="{{ url_for('/') }}#experience">Experience</a>
+        <a href="{{ url_for('/') }}#projects">All Projects</a>
+        <a href="{{ url_for('/') }}#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+          <span class="theme-icon-dark" aria-hidden="true">☀</span>
+          <span class="theme-icon-light" aria-hidden="true">☾</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-cta">
+        <p class="eyebrow">Let's Connect</p>
+        <h2>Interested in working together?</h2>
+        <p class="muted">
+          Explore the repositories, review the architecture notes, or reach out directly to discuss software engineering opportunities.
+        </p>
+        <div class="cta-row">
+          {% if profile.email %}
+          <a class="btn btn-primary" href="mailto:{{ profile.email }}">Email Me</a>
+          {% endif %}
+          {% if profile.resume_url %}
+          <a class="btn btn-secondary" href="{{ profile.resume_url }}" target="_blank" rel="noopener">Download CV / Resume</a>
+          {% endif %}
+          {% for link in profile.links %}
+          <a class="btn {% if loop.first and not profile.email %}btn-primary{% else %}btn-secondary{% endif %}" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} ↗</a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p>&copy; {{ build_timestamp[:4] }} {{ profile.name }}. Built automatically from public GitHub repositories.</p>
+        <p class="muted">Last synced: {{ build_timestamp }} UTC</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('/assets/js/main.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[project]
+name = "tuan-github-pages"
+version = "0.1.0"
+description = "Central portfolio site generator that pulls content from public GitHub repositories and builds static GitHub Pages."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "Jinja2>=3.1.4",
+    "Markdown>=3.7",
+    "PyYAML>=6.0.2",
+    "Pygments>=2.18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+portfolio = "generator.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["generator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

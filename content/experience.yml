@@ -1,0 +1,38 @@
+# Update this timeline with your exact roles, companies, and proprietary
+# project highlights that aren't visible on public GitHub.
+experience:
+  - role: Software Engineer — AI Tooling & Automotive/Systems Engineering
+    company: Your Current / Recent Role
+    period: Present
+    location: Dortmund, Germany
+    summary: >-
+      Designing developer tooling, MCP-based assistants, and automated workflows
+      that accelerate complex engineering and configuration tasks.
+    highlights:
+      - Built Model Context Protocol (MCP) servers and agent workflows to query complex domain models (ECUC / ParamDef) with AI assistance.
+      - Engineered backend monitoring and service operations workspaces combining Python services with AI-driven diagnostics.
+      - Standardized CI/CD, linting, testing, and containerized delivery templates across multiple repositories.
+    technologies:
+      - Python
+      - Java
+      - FastMCP / MCP
+      - Docker
+      - GitHub Actions
+
+  - role: Backend & Full-Stack Software Engineer
+    company: Previous Experience / Projects
+    period: Prior Roles
+    location: Germany
+    summary: >-
+      Delivered web backends, REST APIs, data pipelines, and desktop/mobile
+      applications across Python, Java, C#, and TypeScript ecosystems.
+    highlights:
+      - Built e-commerce and web platforms using Django, Flask, Spring Boot, and ASP.NET Web API + Angular.
+      - Practiced event-driven streaming and data engineering patterns with Apache Kafka and SQLite/SQL databases.
+      - Developed cross-domain utilities, CLI tools, and native Swift iOS applications.
+    technologies:
+      - Django / Flask
+      - Spring Boot
+      - Apache Kafka
+      - SQL / SQLite
+      - Swift / TypeScript
