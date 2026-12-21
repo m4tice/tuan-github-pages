@@ -1,0 +1,41 @@
+name: Tuan Nguyen
+headline: Software Engineer · AI Tooling, Backend Systems & Automation
+tagline: >-
+  Building reliable backend services, AI-assisted developer workflows,
+  MCP integrations, and clean engineering tooling from prototype to production.
+bio: >-
+  I'm Tuan Nguyen (m4tice), a software engineer based in Dortmund. My work spans
+  Python and Java backend systems, Model Context Protocol (MCP) servers,
+  AI-agent workflows, CI/CD automation, and full-stack/mobile applications.
+  This site aggregates live documentation and demos directly from my public
+  GitHub repositories alongside highlights of my engineering background.
+location: Dortmund, Germany
+availability: Open to impactful Software Engineering opportunities
+github_username: m4tice
+site_title: Tuan Nguyen — Software Engineering Portfolio
+site_description: >-
+  Software engineering portfolio of Tuan Nguyen (m4tice): AI & MCP systems,
+  backend engineering, developer tooling, and open-source projects.
+base_url: /tuan-github-pages
+
+# Optional contact & resume fields (fill in to show direct buttons)
+email: ""
+resume_url: ""
+
+links:
+  - label: GitHub
+    url: https://github.com/m4tice
+    kind: github
+  - label: LinkedIn
+    url: https://www.linkedin.com/
+    kind: linkedin
+
+stats:
+  - value: "AI & MCP"
+    label: Agentic tooling & protocol servers
+  - value: "Python · Java · Swift"
+    label: Polyglot systems & app engineering
+  - value: "CI/CD & Docker"
+    label: Automated testing & delivery pipelines
+  - value: "Live Sync"
+    label: Docs pulled directly from GitHub repos

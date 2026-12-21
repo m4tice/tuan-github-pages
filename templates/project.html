@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.spec.title }} — {{ profile.name }}{% endblock %}
+{% block description %}{{ project.spec.tagline or project.summary }}{% endblock %}
+{% block og_title %}{{ project.spec.title }} — {{ profile.name }}{% endblock %}
+{% block og_description %}{{ project.spec.tagline or project.summary }}{% endblock %}
+
+{% block content %}
+<article class="project-detail">
+  <header class="project-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ url_for('/') }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ url_for('/') }}#projects">Projects</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ project.spec.title }}</span>
+      </nav>
+
+      <div class="project-meta-row">
+        <span class="badge badge-accent">{{ project.spec.category }}</span>
+        {% if project.language %}
+        <span class="badge badge-subtle">{{ project.language }}</span>
+        {% endif %}
+        {% if project.stars > 0 %}
+        <span class="badge badge-subtle">★ {{ project.stars }}</span>
+        {% endif %}
+        {% if project.pushed_at %}
+        <span class="badge badge-subtle">Updated {{ project.pushed_at }}</span>
+        {% endif %}
+      </div>
+
+      <h1>{{ project.spec.title }}</h1>
+      {% if project.spec.tagline or project.summary %}
+      <p class="project-lead">{{ project.spec.tagline or project.summary }}</p>
+      {% endif %}
+
+      <div class="cta-row">
+        {% if project.github_url %}
+        <a class="btn btn-primary" href="{{ project.github_url }}" target="_blank" rel="noopener">View Repository on GitHub ↗</a>
+        {% endif %}
+        {% if project.demo_url %}
+        <a class="btn btn-secondary" href="{{ project.demo_url }}" target="_blank" rel="noopener">Open Live Demo ↗</a>
+        {% endif %}
+        <a class="btn btn-ghost" href="{{ url_for('/') }}#projects">&larr; Back to All Projects</a>
+      </div>
+
+      {% if project.spec.skills or project.topics %}
+      <div class="chip-row project-chips">
+        {% for skill in project.spec.skills %}
+        <span class="chip">{{ skill }}</span>
+        {% endfor %}
+        {% for topic in project.topics %}
+          {% if topic.lower() not in (project.spec.skills | map('lower') | list) %}
+          <span class="chip chip-muted">#{{ topic }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container project-body-wrap">
+    {% if project.spec.highlights %}
+    <aside class="highlights-box">
+      <h2>Key Highlights</h2>
+      <ul>
+        {% for hl in project.spec.highlights %}
+        <li>{{ hl }}</li>
+        {% endfor %}
+      </ul>
+    </aside>
+    {% endif %}
+
+    {% if project.body_html %}
+    <section class="prose">
+      {{ project.body_html | safe }}
+    </section>
+    {% elif project.source_note %}
+    <div class="notice-box">
+      <p>{{ project.source_note }}</p>
+      {% if project.github_url %}
+      <p><a href="{{ project.github_url }}" target="_blank" rel="noopener">View repository directly on GitHub ↗</a></p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

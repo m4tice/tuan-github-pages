@@ -1,0 +1,187 @@
+# Curated manifest of projects to pull and showcase on the portfolio.
+#
+# Supported fields per project:
+#   slug:              URL slug (defaults to repo name)
+#   title:             Display title
+#   category:          Filter category on the catalog page
+#   featured:          true/false (shown in the top Featured Work section)
+#   repo:              GitHub "owner/repo" shorthand (git-cloned at build time)
+#   branch:            Optional branch override (defaults to repo default branch)
+#   doc_path:          Markdown file to render (default: README.md)
+#   demo_dir:          Optional folder inside the repo to host verbatim at /demos/<slug>/
+#   demo_entry:        Entry HTML file inside demo_dir (default: index.html)
+#   local_doc:         Optional path relative to content/ for non-public case studies
+#   tagline:           Short recruiter-facing one-liner
+#   summary:           Optional override for card summary (falls back to GitHub description / README)
+#   highlights:        Optional bullet points shown at the top of the project page
+#   skills:            Skill tags displayed on cards and detail pages
+#   language:          Optional primary language fallback
+
+projects:
+  - slug: service-ops-workspace
+    title: Service Ops Workspace
+    category: AI & Agents
+    featured: true
+    repo: m4tice/service-ops-workspace
+    tagline: Backend and MCP server monitoring workspace with AI-assisted operations.
+    highlights:
+      - Combines backend service monitoring with FastMCP / MCP server integration.
+      - Designed for AI-aided operational diagnostics and workspace visibility.
+    skills:
+      - Python
+      - FastMCP
+      - MCP
+      - AI Ops
+    language: Python
+
+  - slug: mcp-ecuc
+    title: MCP ECUC Model Querier
+    category: AI & Agents
+    featured: true
+    repo: m4tice/mcp-ecuc
+    tagline: Model Context Protocol server enabling AI-assisted querying of ECUC models.
+    highlights:
+      - Bridges structured automotive ECUC configuration models with LLM tooling via MCP.
+      - Implemented in Java for direct integration with enterprise/automotive ecosystems.
+    skills:
+      - Java
+      - MCP
+      - Model Querying
+      - Automotive Tooling
+    language: Java
+
+  - slug: paramdef-search
+    title: ParamDef Assistant
+    category: AI & Agents
+    featured: true
+    repo: m4tice/paramdef-search
+    tagline: AI-powered parameter definition search assistant using MCP and Copilot workflows.
+    highlights:
+      - Accelerates lookup and comprehension of complex parameter definitions.
+      - Exposes search capabilities via Model Context Protocol for seamless IDE/Copilot use.
+    skills:
+      - Python
+      - MCP
+      - Copilot
+      - Search
+    language: Python
+
+  - slug: the-archive
+    title: The Archive
+    category: AI & Agents
+    featured: true
+    repo: m4tice/the-archive
+    tagline: Interactive knowledge archive built around agents, reusable skills, and MCP.
+    highlights:
+      - Explores composable agent skills and MCP-driven interactive retrieval.
+    skills:
+      - Agents
+      - Agent Skills
+      - MCP
+
+  - slug: m4tice-agent-plugins
+    title: Agent Plugins Collection
+    category: DevOps & Tooling
+    featured: false
+    repo: m4tice/m4tice-agent-plugins
+    tagline: Custom plugins and automation extensions for AI coding agents.
+    skills:
+      - Python
+      - Agent Plugins
+      - Developer Tooling
+    language: Python
+
+  - slug: python-fastmcp-tpl
+    title: Python FastMCP Template
+    category: DevOps & Tooling
+    featured: false
+    repo: m4tice/python-fastmcp-tpl
+    tagline: Reusable project template for bootstrapping FastMCP servers in Python.
+    skills:
+      - Python
+      - FastMCP
+      - Project Template
+    language: Python
+
+  - slug: calculator-1-0
+    title: CI, CLI & Docker Engineering Showcase
+    category: DevOps & Tooling
+    featured: false
+    repo: m4tice/calculator-1.0
+    tagline: End-to-end reference project demonstrating CI/CD workflows, CLI design, and Docker packaging.
+    skills:
+      - Python
+      - GitHub Actions
+      - Docker
+      - CLI
+    language: Python
+
+  - slug: research-neural-net
+    title: Neural Network Research
+    category: AI & Agents
+    featured: false
+    repo: m4tice/research-neural-net
+    tagline: Experimental implementations and studies of neural network architectures in Python.
+    skills:
+      - Python
+      - Neural Networks
+      - Machine Learning
+    language: Python
+
+  - slug: fast-vocab
+    title: Fast Vocab (iOS)
+    category: Mobile & Web
+    featured: false
+    repo: m4tice/fast-vocab
+    doc_path: docs/design.md
+    tagline: Native Swift iOS application for fast, focused vocabulary training.
+    skills:
+      - Swift
+      - iOS
+      - Mobile UI
+    language: Swift
+
+  - slug: media-sorter
+    title: Media Sorter
+    category: Mobile & Web
+    featured: false
+    repo: m4tice/media-sorter
+    tagline: Interactive swipe-style media triage and sorting web application.
+    skills:
+      - JavaScript
+      - Web UI
+    language: JavaScript
+
+  - slug: effort-tracker
+    title: Effort Tracker
+    category: Backend & Systems
+    featured: false
+    repo: m4tice/effort_tracker
+    tagline: MVC desktop application for tracking work effort with SQLite persistence.
+    skills:
+      - Python
+      - MVC
+      - SQLite
+      - Tkinter
+    language: Python
+
+  - slug: marketplace
+    title: Marketplace E-Commerce Platform
+    category: Backend & Systems
+    featured: false
+    repo: m4tice/marketplace
+    tagline: Full-featured Python e-commerce web application.
+    skills:
+      - Python
+      - Web Backend
+      - E-Commerce
+    language: Python
+
+  # Example non-public / proprietary career case study (uncomment & add a Markdown file):
+  # - slug: enterprise-platform-case-study
+  #   title: Enterprise Platform Modernization
+  #   category: Backend & Systems
+  #   featured: true
+  #   local_doc: case-studies/enterprise-platform.md
+  #   tagline: Architecture & impact summary for a proprietary production system.
+  #   skills: [Python, Distributed Systems, CI/CD]
