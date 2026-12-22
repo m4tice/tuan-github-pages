@@ -79,6 +79,26 @@ projects:
       - Agent Skills
       - MCP
 
+  - slug: my-specifications
+    title: Interactive 2D/3D PC Build & Specs Showcase
+    category: Mobile & Web
+    featured: true
+    repo: m4tice/my-specifications
+    external_demo_url: https://m4tice.github.io/my-specifications/
+    tagline: Interactive 2D SVG wiring schematic, 3D React Three Fiber tower viewer, and assembly checklist driven by specs.json.
+    highlights:
+      - Zoomable 2D SVG motherboard & wiring schematic with toggleable power, fan/ARGB, PCIe/M.2, and front I/O layers.
+      - Dimensionally proportional 3D PC tower viewer built with React Three Fiber featuring an exploded-view slider and click-to-inspect specs.
+      - Persistent 8-step assembly checklist, millimeter clearance verification, and live GitHub Pages deployment.
+    skills:
+      - TypeScript
+      - React
+      - Three.js
+      - React Three Fiber
+      - SVG
+      - Vite
+    language: TypeScript
+
   - slug: m4tice-agent-plugins
     title: Agent Plugins Collection
     category: DevOps & Tooling
