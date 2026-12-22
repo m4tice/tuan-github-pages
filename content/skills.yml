@@ -53,10 +53,12 @@ skills:
       lightweight desktop utilities.
     skills:
       - Swift / iOS Development
+      - TypeScript / React / Three.js
       - JavaScript / HTML / CSS
       - MVC Desktop Apps (Tkinter)
       - Static Site & GitHub Pages Delivery
     proof_projects:
+      - my-specifications
       - fast-vocab
       - media-sorter
       - effort-tracker
